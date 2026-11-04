@@ -1,0 +1,57 @@
+<resources>
+    <string name="app_name">Amadeus</string>
+
+    <!-- Welcome -->
+    <string name="amadeus_subtitle">ARTIFICIAL INTELLIGENCE SYSTEM</string>
+    <string name="amadeus_institute">Viktor Chondria Univ. · Brain Science Institute</string>
+    <string name="amadeus_version">ver. 1.048596</string>
+    <string name="logo_description">Amadeus logo</string>
+    <string name="login">Login</string>
+    <string name="register">Register</string>
+
+    <!-- Register -->
+    <string name="register_header">// NEW USER REGISTRATION</string>
+    <string name="first_name">First name</string>
+    <string name="last_name">Last name</string>
+    <string name="email">Email</string>
+    <string name="password">Password</string>
+    <string name="password_confirm">Confirm password</string>
+    <string name="gender">GENDER</string>
+    <string name="male">Male</string>
+    <string name="female">Female</string>
+    <string name="languages">LANGUAGES YOU KNOW</string>
+    <string name="lang_english">English</string>
+    <string name="lang_french">French</string>
+    <string name="lang_arabic">Arabic</string>
+    <string name="lang_spanish">Spanish</string>
+    <string name="lang_german">German</string>
+    <string name="lang_japanese">Japanese</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Cancel</string>
+    <string name="back">Back</string>
+
+    <!-- Errors -->
+    <string name="err_required">This field is required</string>
+    <string name="err_email">Invalid email address</string>
+    <string name="err_password_mismatch">Passwords do not match</string>
+    <string name="err_gender">Please select your gender</string>
+    <string name="err_languages">Please select at least one language</string>
+    <string name="err_form">All fields are mandatory</string>
+    <string name="err_check">Please fix the highlighted fields</string>
+    <string name="err_no_account">No account found. Please register first.</string>
+    <string name="err_login">Incorrect email or password</string>
+
+    <!-- Confirm -->
+    <string name="confirm_header">// CONFIRM YOUR DATA</string>
+    <string name="registered">Registration saved</string>
+
+    <!-- Login -->
+    <string name="login_header">// USER AUTHENTICATION</string>
+
+    <!-- Hello -->
+    <string name="hello_status">● AMADEUS · ONLINE</string>
+    <string name="hello_speaker">Amadeus</string>
+    <string name="avatar_description">Amadeus avatar</string>
+    <string name="hello_message">Hello, %1$s %2$s.\nI\'m Amadeus — the memories of Makise Kurisu, stored inside the system. It\'s nice to meet you.</string>
+    <string name="disconnect">Disconnect</string>
+</resources>

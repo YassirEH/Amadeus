@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Text field border: bright orange when focused, muted orange otherwise -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:color="@color/amadeus_orange" android:state_focused="true" />
+    <item android:color="@color/amadeus_orange" android:state_hovered="true" />
+    <item android:color="@color/amadeus_text_dim" android:state_enabled="false" />
+    <item android:color="@color/amadeus_orange_muted" />
+</selector>

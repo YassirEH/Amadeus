@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dark background with a faint orange glow at the top -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <gradient
+        android:type="radial"
+        android:centerX="0.5"
+        android:centerY="0.2"
+        android:gradientRadius="600dp"
+        android:startColor="@color/amadeus_bg_glow"
+        android:endColor="@color/amadeus_bg" />
+</shape>

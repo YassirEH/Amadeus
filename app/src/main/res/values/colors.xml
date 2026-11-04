@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- Amadeus (Steins;Gate 0) palette: industrial orange on near-black -->
+    <color name="amadeus_bg">#FF0C0A08</color>
+    <color name="amadeus_bg_glow">#FF2B1505</color>
+    <color name="amadeus_surface">#E6151009</color>
+    <color name="amadeus_orange">#FFF28C1C</color>
+    <color name="amadeus_orange_muted">#FF8A4E14</color>
+    <color name="amadeus_orange_dark">#FF5C3008</color>
+    <color name="amadeus_on_orange">#FF140A02</color>
+    <color name="amadeus_text">#FFF2E8DC</color>
+    <color name="amadeus_text_dim">#FF9C8C7A</color>
+    <color name="amadeus_error">#FFFF5A45</color>
+</resources>
