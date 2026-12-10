@@ -1,7 +1,6 @@
 package com.example.amadeus;
 
 import android.content.Intent;
-import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.widget.Toast;
 
@@ -55,25 +54,22 @@ public class LoginActivity extends AppCompatActivity {
         tilPassword.setError(password.isEmpty() ? getString(R.string.err_required) : null);
         if (email.isEmpty() || password.isEmpty()) return;
 
-        SharedPreferences prefs = getSharedPreferences(UserPrefs.FILE, MODE_PRIVATE);
-        String savedEmail = prefs.getString(UserPrefs.EMAIL, null);
-        String savedPassword = prefs.getString(UserPrefs.PASSWORD, null);
-
-        if (savedEmail == null) {
+        AmadeusDb db = AmadeusDb.get(this);
+        if (!db.emailExists(email)) {
             Toast.makeText(this, R.string.err_no_account, Toast.LENGTH_SHORT).show();
             return;
         }
 
-        if (savedEmail.equalsIgnoreCase(email) && savedPassword != null
-                && savedPassword.equals(password)) {
-            Intent hello = new Intent(this, HelloActivity.class);
-            hello.putExtra(UserPrefs.FIRST_NAME, prefs.getString(UserPrefs.FIRST_NAME, ""));
-            hello.putExtra(UserPrefs.LAST_NAME, prefs.getString(UserPrefs.LAST_NAME, ""));
-            startActivity(hello);
-            finish();
-        } else {
+        AmadeusDb.User user = db.login(email, password);
+        if (user == null) {
             tilPassword.setError(getString(R.string.err_login));
+            return;
         }
+
+        // Stay signed in until the user taps Disconnect
+        Session.signIn(this, user.id);
+        startActivity(TodoActivity.intent(this));
+        finish();
     }
 
     private static String textOf(TextInputEditText field) {

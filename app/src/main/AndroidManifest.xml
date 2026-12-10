@@ -40,7 +40,13 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
-        <!-- 5. Amadeus says hello -->
+        <!-- 5. To-do list of the logged-in user -->
+        <activity
+            android:name=".TodoActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Amadeus says hello (no longer part of the login flow) -->
         <activity
             android:name=".HelloActivity"
             android:exported="false" />

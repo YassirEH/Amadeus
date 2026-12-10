@@ -11,7 +11,7 @@ import androidx.core.view.WindowCompat;
 
 import java.util.ArrayList;
 
-/** Screen 3: shows the registration data. OK saves it, Cancel goes back to the form. */
+/** Screen 3: shows the registration data. OK saves it to SQLite, Cancel goes back to the form. */
 public class ConfirmActivity extends AppCompatActivity {
 
     @Override
@@ -40,17 +40,14 @@ public class ConfirmActivity extends AppCompatActivity {
         // Cancel: close this screen -> back to the (still filled) registration form
         findViewById(R.id.btnCancel).setOnClickListener(v -> finish());
 
-        // OK: save to SharedPreferences, then open the login screen
+        // OK: save the user in the database, then open the login screen
         findViewById(R.id.btnOk).setOnClickListener(v -> {
-            getSharedPreferences(UserPrefs.FILE, MODE_PRIVATE)
-                    .edit()
-                    .putString(UserPrefs.FIRST_NAME, firstName)
-                    .putString(UserPrefs.LAST_NAME, lastName)
-                    .putString(UserPrefs.EMAIL, email)
-                    .putString(UserPrefs.PASSWORD, password)
-                    .putString(UserPrefs.GENDER, gender)
-                    .putString(UserPrefs.LANGUAGES, languages)
-                    .apply();
+            AmadeusDb db = AmadeusDb.get(this);
+            if (db.emailExists(email)
+                    || db.registerUser(firstName, lastName, email, password, gender, languages) == -1) {
+                Toast.makeText(this, R.string.err_email_taken, Toast.LENGTH_SHORT).show();
+                return;
+            }
 
             Toast.makeText(this, R.string.registered, Toast.LENGTH_SHORT).show();
 

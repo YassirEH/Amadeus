@@ -1,9 +1,7 @@
 package com.example.amadeus;
 
-/** Keys shared by the SharedPreferences file and the Intent extras. */
+/** Keys used for the Intent extras passed between screens. */
 final class UserPrefs {
-
-    static final String FILE = "amadeus_user";
 
     static final String FIRST_NAME = "first_name";
     static final String LAST_NAME = "last_name";
